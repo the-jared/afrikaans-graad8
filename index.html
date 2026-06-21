@@ -1,0 +1,1006 @@
+<title>Afrikaans EAT — Toets Spiekbrief</title>
+<style>
+  :root{
+    --ink:#19202c; --muted:#5c6675; --line:#e4e8f0; --bg:#f4f6fb; --card:#fff;
+    /* tense colours — used everywhere for consistency */
+    --now:#2563eb;  --now-bg:#e8f0ff;   /* teenwoordig / present  */
+    --past:#c2680a; --past-bg:#fdeedd;  /* verlede / past         */
+    --fut:#11875a;  --fut-bg:#e0f5ec;   /* toekomend / future     */
+    --rule:#6b46c1; --rule-bg:#efeafc;
+    --radius:14px; --shadow:0 1px 2px rgba(20,30,60,.07),0 8px 24px rgba(20,30,60,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;-webkit-text-size-adjust:100%;font-size:16px}
+  .wrap{max-width:680px;margin:0 auto;padding:0 13px 90px}
+
+  header.top{text-align:center;padding:18px 0 4px}
+  header.top .flag{font-size:30px}
+  h1{font-size:22px;margin:.25em 0 .1em;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13.5px;margin:0}
+
+  /* sticky quick-jump */
+  nav.jump{position:sticky;top:0;z-index:10;background:rgba(244,246,251,.92);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    display:flex;gap:7px;overflow-x:auto;padding:10px 2px;margin:8px -2px 0;
+    scrollbar-width:none}
+  nav.jump::-webkit-scrollbar{display:none}
+  nav.jump a{flex:0 0 auto;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;
+    color:var(--ink);text-decoration:none;white-space:nowrap}
+  nav.jump a:active{background:var(--now-bg)}
+
+  /* tense key */
+  .key{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+  .key span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+  .k-now{background:var(--now-bg);color:var(--now)}
+  .k-past{background:var(--past-bg);color:var(--past)}
+  .k-fut{background:var(--fut-bg);color:var(--fut)}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);margin:14px 0;overflow:hidden;scroll-margin-top:60px}
+  section>summary,section>.head{list-style:none;cursor:pointer;padding:15px 16px;
+    display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px}
+  section>summary::-webkit-details-marker{display:none}
+  section>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:14px;transition:.2s}
+  section[open]>summary::after{transform:rotate(180deg)}
+  section .num{flex:0 0 26px;height:26px;border-radius:8px;background:var(--rule-bg);
+    color:var(--rule);font-size:14px;display:flex;align-items:center;justify-content:center}
+  .body{padding:0 16px 16px}
+
+  h3{font-size:14px;margin:16px 0 7px;color:var(--ink);display:flex;align-items:center;gap:7px}
+  h3 .en{font-weight:500;color:var(--muted);font-size:12.5px}
+  p{margin:8px 0}
+  .af{font-weight:600}
+  .gl{color:var(--muted);font-size:13px}
+
+  /* tense rows */
+  .tense{border-radius:11px;padding:10px 12px;margin:7px 0;border-left:4px solid}
+  .tense .lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;display:block}
+  .t-now{background:var(--now-bg);border-color:var(--now)} .t-now .lbl{color:var(--now)}
+  .t-past{background:var(--past-bg);border-color:var(--past)} .t-past .lbl{color:var(--past)}
+  .t-fut{background:var(--fut-bg);border-color:var(--fut)} .t-fut .lbl{color:var(--fut)}
+  .tense .af{font-size:15.5px}
+  mark{background:#fff3a8;padding:0 3px;border-radius:3px;font-weight:700}
+  mark.p{background:#ffd9a8} mark.f{background:#b8ecd0}
+
+  .rule{border-left:4px solid var(--rule);background:var(--rule-bg);
+    padding:9px 12px;border-radius:0 10px 10px 0;margin:9px 0;font-size:14.5px}
+  .rule b{color:var(--rule)}
+  .why{background:#eef4ff;border:1px solid #d4e2fc;border-radius:12px;padding:12px 14px;margin:2px 0 14px}
+  .why h4{margin:0 0 5px;font-size:12.5px;color:var(--now);text-transform:uppercase;letter-spacing:.04em}
+  .why p{margin:7px 0;font-size:14.5px}
+  .why .par{font-size:13px;color:var(--muted);background:#fff;border-radius:8px;padding:7px 10px;margin-top:8px}
+  .why b{color:var(--ink)}
+
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:9px -2px}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:280px}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  tr:nth-child(even) td{background:#fafbfe}
+
+  /* conversion chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .chip{background:var(--bg);border:1px solid var(--line);border-radius:10px;
+    padding:6px 11px;font-size:14px;font-weight:600}
+  .chip span{color:var(--past)}
+
+  /* voorsetsel groups */
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  @media(max-width:520px){.vgrid{grid-template-columns:1fr}}
+  .vbox{border:1px solid var(--line);border-radius:11px;overflow:hidden}
+  .vbox h4{margin:0;background:var(--now-bg);color:var(--now);font-size:13px;
+    padding:6px 11px;letter-spacing:.03em}
+  .vbox ul{margin:0;padding:8px 11px 9px 24px;font-size:13.5px}
+  .vbox li{margin:3px 0}
+  .vbox li b{color:var(--ink)}
+  .star{color:#e0a400}
+
+  /* quiz */
+  .quiz{border:1px dashed var(--line);border-radius:11px;padding:11px 13px;margin:13px 0 2px;background:#fcfdff}
+  .quiz .q{font-weight:700;font-size:14px;margin:0 0 5px}
+  .quiz ol{margin:5px 0 0;padding-left:19px;font-size:14.5px}
+  .quiz li{margin:5px 0}
+  details.ans{margin-top:9px}
+  details.ans summary{cursor:pointer;color:var(--now);font-weight:700;font-size:14px;list-style:none}
+  details.ans summary::-webkit-details-marker{display:none}
+  details.ans summary::before{content:"👁  Wys antwoorde"}
+  details.ans[open] summary::before{content:"🙈  Versteek"}
+  details.ans .a{margin-top:7px;font-size:14px;background:var(--fut-bg);border-radius:9px;padding:9px 12px}
+
+  /* ---- practice hub ---- */
+  .modes{display:flex;gap:8px;margin:4px 0 12px}
+  .mode{flex:1;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px;
+    font-size:14px;font-weight:700;cursor:pointer;color:var(--muted)}
+  .mode.on{background:var(--now);color:#fff;border-color:var(--now)}
+  .filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:9px;margin-bottom:4px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
+  .filter.on{background:var(--rule-bg);border-color:var(--rule);color:var(--rule)}
+  .cuebar{display:flex;gap:8px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
+  .btn{background:var(--now);color:#fff;border:0;border-radius:10px;padding:9px 15px;
+    font-size:13.5px;font-weight:700;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--now);border:1px solid var(--now)}
+  .cuegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cue{perspective:900px;background:none;border:0;padding:0;font:inherit;cursor:pointer;height:118px}
+  .cue .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .cue.flip .in{transform:rotateY(180deg)}
+  .cue .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:12px;display:flex;align-items:center;justify-content:center;padding:9px;
+    box-shadow:var(--shadow);border:1px solid var(--line);text-align:center}
+  .cue .fr{background:#fff;font-weight:700;font-size:14px}
+  .cue .bk{background:var(--rule-bg);transform:rotateY(180deg);font-weight:700;font-size:14px;color:var(--rule)}
+  .cue .tag{position:absolute;top:6px;left:8px;font-size:9px;font-weight:800;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.03em}
+  .hint{color:var(--muted);font-size:12.5px;text-align:center;margin:4px 0}
+  /* quiz */
+  .score{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 12px;font-weight:800;font-size:15px}
+  .qbtns{display:flex;gap:7px}
+  /* preposition decoder */
+  .pdec{display:grid;gap:10px;margin:6px 0 12px}
+  .pcard{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:12px;padding:11px 13px;background:#fff}
+  .pcard h5{margin:0;font-size:16px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .pcard h5 .lit{font-size:12px;color:var(--muted);font-weight:600}
+  .pcard p{margin:7px 0;font-size:14px}
+  .pcard .ex{font-weight:700}
+  .pcard .hook{display:inline-block;border-radius:8px;padding:3px 9px;font-size:12.5px;font-weight:700;margin-top:3px}
+  .p-van{border-left-color:#6b46c1}.p-van h5,.p-van .hook{color:#6b46c1}.p-van .hook{background:#efeafc}
+  .p-op{border-left-color:#2563eb}.p-op h5,.p-op .hook{color:#2563eb}.p-op .hook{background:#e8f0ff}
+  .p-vir{border-left-color:#c43e7a}.p-vir h5,.p-vir .hook{color:#c43e7a}.p-vir .hook{background:#fde8f1}
+  .p-other{border-left-color:#11875a}.p-other h5{color:#11875a}
+  .qcard{border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .qprog{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .qtext{font-size:16.5px;font-weight:700;margin:6px 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 14px;margin:8px 0;font-size:15px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .opt:active{background:var(--bg)}
+  .opt.correct{background:var(--fut-bg);border-color:var(--fut);color:var(--fut)}
+  .opt.wrong{background:#fdeaea;border-color:#d9534f;color:#b02a25}
+  .opt.dim{opacity:.5}
+  .qnext{margin-top:12px;text-align:right}
+  .qdone{text-align:center;padding:14px 0}
+  .qdone .em{font-size:34px}
+  .qdone .big{font-size:30px;font-weight:800;margin:6px 0}
+  /* ---- accessibility / settings ---- */
+  .settings{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:12px 0 2px}
+  .set{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;
+    font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+  .set.on{background:var(--now);color:#fff;border-color:var(--now)}
+  .audio-note{text-align:center;font-size:11.5px;color:var(--muted);margin:7px 0 0;padding:0 6px}
+  .voicebar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:9px 0 0}
+  .voicebar label{font-size:12.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .voicebar select{font-size:13px;padding:7px 9px;border-radius:9px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);max-width:210px;font-weight:600}
+  .listen{display:inline-flex;align-items:center;gap:6px;background:var(--rule-bg);color:var(--rule);
+    border:1px solid var(--rule);border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:700;
+    cursor:pointer;margin:0 0 12px}
+  .listen:active{opacity:.65}
+  .no-tts .listen{display:none}
+  #stopFab{position:fixed;right:14px;bottom:16px;z-index:40;background:#d9534f;color:#fff;border:0;
+    border-radius:999px;padding:13px 20px;font-size:15px;font-weight:800;box-shadow:var(--shadow);
+    cursor:pointer;display:none}
+  #stopFab.show{display:block}
+  /* bionic reading: bold the front of each word */
+  .bw b{font-weight:800}
+  body:not(.bionic) .bw b{font-weight:400}
+  /* easy-read mode */
+  body.easy{background:#faf6ea;font-family:Verdana,Tahoma,Geneva,sans-serif;
+    letter-spacing:.015em;word-spacing:.07em;line-height:1.8}
+  body.easy section{background:#fffdf7}
+  body.easy .qtext,body.easy .tense .af,body.easy .rule{line-height:1.85}
+  /* recap */
+  .recap-item{border-left:4px solid var(--fut);background:var(--fut-bg);border-radius:0 12px 12px 0;
+    padding:11px 14px;margin:11px 0}
+  .recap-item h4{margin:0 0 4px;font-size:15.5px}
+  .recap-item p{margin:5px 0;font-size:14.5px}
+  .trick{display:inline-block;background:#fff;border:1px dashed var(--fut);border-radius:8px;
+    padding:3px 9px;font-size:12.5px;font-weight:700;color:var(--fut);margin-top:5px}
+  .steps{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+  .steps li{margin:4px 0}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px;line-height:1.6}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="flag">📚🇿🇦</div>
+    <h1>Afrikaans EAT — Spiekbrief</h1>
+    <p class="sub">Graad 8 · Tweede Kwartaal · Taalstrukture</p>
+  </header>
+
+  <div class="key">
+    <span class="k-now">● Teenwoordig (nou)</span>
+    <span class="k-past">● Verlede (gister)</span>
+    <span class="k-fut">● Toekomend (môre)</span>
+  </div>
+
+  <div class="settings">
+    <button class="set" id="setEasy">🔤 Maklik lees</button>
+    <button class="set" id="setBionic">🅱 Vetdruk-fokus</button>
+    <button class="set" id="setMinus">A−</button>
+    <button class="set" id="setPlus">A+</button>
+  </div>
+  <p class="audio-note" id="audioNote"></p>
+  <div class="voicebar" id="voicebar" style="display:none">
+    <label>🎙️ Stem <select id="voiceSel"></select></label>
+    <label>Spoed
+      <select id="rateSel">
+        <option value="0.7">Stadig</option>
+        <option value="0.9" selected>Normaal</option>
+        <option value="1.1">Vinnig</option>
+      </select>
+    </label>
+    <button class="set" id="voiceTest" type="button">🔊 Toets</button>
+  </div>
+
+  <nav class="jump">
+    <a href="#tye">Tye</a>
+    <a href="#hulp">Hulpww</a>
+    <a href="#skei">Skeibaar</a>
+    <a href="#spesiaal">het / is</a>
+    <a href="#dawn">DAWN→TOE</a>
+    <a href="#voorsetsels">Voorsetsels</a>
+    <a href="#trappe">Trappe</a>
+    <a href="#cue">🃏 Kaarte</a>
+  </nav>
+
+  <!-- ===== RECAP ===== -->
+  <details class="topic" id="recap" open>
+    <summary><span class="num">★</span> Die hele toets in 'n neutedop <span class="gl">&nbsp;(easy recap + tricks)</span></summary>
+    <div class="body">
+      <p>The whole test is really just <b>4 things</b>. Here is the short version, plus a trick to remember each one. Tap <b>🔊 Luister</b> to hear it read aloud.</p>
+
+      <div class="recap-item">
+        <h4>1. Die drie tye (verbs)</h4>
+        <p>NOW = nothing changes. PAST = add <b>het</b> + <b>ge-</b> and send the verb to the end. FUTURE = add <b>sal</b>.</p>
+        <p><span class="trick">🧠 Trick: "het ge…" travel together → het ge·speel</span></p>
+      </div>
+
+      <div class="recap-item">
+        <h4>2. Hulpwerkwoorde (helper words)</h4>
+        <p>Helper words change in the past tense.</p>
+        <p><span class="trick">🧠 Rym: moet→moes · kan→kon · wil→wou · sal→sou</span></p>
+      </div>
+
+      <div class="recap-item">
+        <h4>3. DAWN → TOE</h4>
+        <p><b>D</b>an, <b>A</b>s, <b>W</b>anneer, <b>N</b>ou all become <b>toe</b> in the past — and the verb jumps in front: <span class="af">…toe het ek…</span></p>
+        <p><span class="trick">🧠 Trick: DAWN breaks → TOE</span></p>
+      </div>
+
+      <div class="recap-item">
+        <h4>4. Voorsetsels (relationship words)</h4>
+        <p>Never learn the word alone — learn the <b>whole pair</b>.</p>
+        <p><span class="trick">🧠 trots OP · lief VIR · bang VIR · hou VAN · dink AAN · luister NA</span></p>
+      </div>
+
+      <div class="recap-item">
+        <h4>+ Trappe van vergelyking</h4>
+        <p>Add <b>-er</b>, then <b>-ste</b>: groot → groter → grootste. Learn the odd ones by heart.</p>
+        <p><span class="trick">🧠 goed/beter/beste · baie/meer/meeste</span></p>
+      </div>
+
+      <h3>📋 Resep: enige sin na verlede tyd <span class="en">— 3 steps</span></h3>
+      <ol class="steps">
+        <li>Put <b>het</b> after the subject (Ek <b>het</b>…).</li>
+        <li>Add <b>ge-</b> to the verb — unless it starts with be-, ge-, ver-, ont-, her-, er-.</li>
+        <li>Send that verb to the <b>end</b> of the sentence.</li>
+      </ol>
+      <p class="gl">Ek speel rugby → Ek <b>het</b> rugby <b>ge</b>speel. ✅</p>
+    </div>
+  </details>
+
+  <!-- ===== TYE ===== -->
+  <details class="topic" id="tye" open>
+    <summary><span class="num">1</span> Die drie tye <span class="gl">&nbsp;(verbs)</span></summary>
+    <div class="body">
+      <div class="why">
+        <h4>💡 In English — what &amp; why</h4>
+        <p><b>What it means:</b> A verb is a doing word (<i>speel</i> = play). "Tyd" means <b>tense</b> — <b>WHEN</b> the action happens. You just move the same sentence between three times: <b>now</b>, <b>yesterday</b> (past), <b>tomorrow</b> (future).</p>
+        <p><b>Why it looks back-to-front:</b> in the past, Afrikaans adds a helper <b>het</b> and sends the real verb to the <b>END</b> with <b>ge-</b> on it. <i>Ek het rugby gespeel</i> literally = "I have rugby played." Weird order, but it's <b>always</b> the same pattern, so once you see it once, you've got it.</p>
+      </div>
+      <p>Every verb question asks you to move a sentence between <b>three tenses</b>. Learn the pattern by colour:</p>
+      <div class="tense t-now"><span class="lbl">Teenwoordige tyd — present</span><span class="af">Ek speel rugby.</span><br><span class="gl">verb stays the same for everyone</span></div>
+      <div class="tense t-past"><span class="lbl">Verlede tyd — past</span><span class="af">Ek <mark class="p">het</mark> rugby <mark class="p">ge</mark>speel.</span><br><span class="gl">het + ge- on the verb, verb goes to the end</span></div>
+      <div class="tense t-fut"><span class="lbl">Toekomende tyd — future</span><span class="af">Ek <mark class="f">sal</mark> rugby speel.</span><br><span class="gl">sal (or gaan) + verb at the end</span></div>
+
+      <div class="rule"><b>Geen ge- nie!</b> Verbs starting with <b>be-, ge-, ver-, ont-, her-, er-</b> get no ge-:<br>
+        <span class="af">verstaan → het <u>verstaan</u> · ontmoet → het <u>ontmoet</u> · gebruik → het <u>gebruik</u></span></div>
+
+      <div class="quiz">
+        <p class="q">Oefen — gee al drie tye:</p>
+        <ol>
+          <li>Ek praat met my ma.</li>
+          <li>Sy gebruik die rekenaar.</li>
+        </ol>
+        <details class="ans"><summary></summary><div class="a">
+          1. Ek praat… → Ek <b>het</b> met my ma <b>gepraat</b>. → Ek <b>sal</b> met my ma <b>praat</b>.<br>
+          2. Sy gebruik… → Sy <b>het</b> die rekenaar <b>gebruik</b> <i>(geen ge-)</i>. → Sy <b>sal</b> die rekenaar <b>gebruik</b>.
+        </div></details>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== HULPWERKWOORDE ===== -->
+  <details class="topic" id="hulp">
+    <summary><span class="num">2</span> Hulpwerkwoorde <span class="gl">&nbsp;(kan, moet…)</span></summary>
+    <div class="body">
+      <div class="why">
+        <h4>💡 In English — what &amp; why</h4>
+        <p><b>What it means:</b> Helper verbs (<i>kan, moet, wil, sal, mag</i> = can, must, want, will, may) sit next to the main verb and "help" it.</p>
+        <p><b>Why they change:</b> English does the <b>exact same thing</b> — can→could, will→would. Afrikaans just has its own set. There's nothing to work out; you memorise them like the English ones.</p>
+        <p class="par">🔗 <b>kan ↔ kon</b> is literally <b>can ↔ could</b>. Same idea, different spelling.</p>
+      </div>
+      <p>Modal verbs (kan, moet, wil, sal…) <b>change their form</b> in the past tense — learn these by heart:</p>
+      <div class="chips">
+        <div class="chip">moet → <span>moes</span></div>
+        <div class="chip">kan → <span>kon</span></div>
+        <div class="chip">wil → <span>wou</span></div>
+        <div class="chip">sal → <span>sou</span></div>
+        <div class="chip">mag → <span>mog/moes</span></div>
+      </div>
+      <div class="tense t-now"><span class="lbl">Teenwoordig</span><span class="af">Ek <u>moet</u> my tuiswerk doen.</span></div>
+      <div class="tense t-past"><span class="lbl">Verlede</span><span class="af">Ek <mark class="p">moes</mark> my tuiswerk doen.</span><br><span class="gl">OF: Ek <b>moes</b> my tuiswerk <b>gedoen het</b>.</span></div>
+      <div class="tense t-fut"><span class="lbl">Toekomend</span><span class="af">Ek <mark class="f">sal</mark> my tuiswerk doen.</span></div>
+      <div class="quiz">
+        <p class="q">Oefen — verlede tyd:</p>
+        <ol><li>Ek kan swem.</li><li>Sy wil huis toe gaan.</li></ol>
+        <details class="ans"><summary></summary><div class="a">1. Ek <b>kon</b> swem. &nbsp; 2. Sy <b>wou</b> huis toe gaan.</div></details>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== SKEIBARE ===== -->
+  <details class="topic" id="skei">
+    <summary><span class="num">3</span> Skeibare werkwoorde <span class="gl">&nbsp;(ww + voorsetsel)</span></summary>
+    <div class="body">
+      <div class="why">
+        <h4>💡 In English — what &amp; why</h4>
+        <p><b>What it means:</b> some verbs are <b>two parts glued together</b> — <i>oop+maak</i> (open), <i>skoon+maak</i> (clean), <i>op+staan</i> (stand up). The little word (oop, skoon, op, aan) works just like English <b>"up"</b> in "clean <b>up</b>" or "stand <b>up</b>".</p>
+        <p><b>Why ge- goes in the middle:</b> the two parts split apart and <b>ge</b> tucks between them → oop·<b>ge</b>·maak. Think "I cleaned up" → Afrikaans glues it back together: <i>skoongemaak</i>.</p>
+        <p class="par">🔗 These are Afrikaans's version of English <b>phrasal verbs</b> (take off, stand up, clean up).</p>
+      </div>
+      <p>Separable verbs = verb + little word stuck on front (<span class="af">oopmaak, skoonmaak, opstaan, aantrek</span>). In the past tense the <b>ge- slips into the middle</b>.</p>
+      <div class="tense t-now"><span class="lbl">Teenwoordig</span><span class="af">Ek maak die deur <u>oop</u>.</span></div>
+      <div class="tense t-past"><span class="lbl">Verlede</span><span class="af">Ek het die deur <mark class="p">oopgemaak</mark>.</span><br><span class="gl">oop + <b>ge</b> + maak → oop·ge·maak</span></div>
+      <div class="tense t-fut"><span class="lbl">Toekomend</span><span class="af">Ek <mark class="f">sal</mark> die deur <u>oopmaak</u>.</span></div>
+      <div class="quiz">
+        <p class="q">Oefen — verlede tyd:</p>
+        <ol><li>Ek maak my kamer skoon.</li><li>Hy staan vroeg op.</li></ol>
+        <details class="ans"><summary></summary><div class="a">1. Ek het my kamer <b>skoongemaak</b>. &nbsp; 2. Hy het vroeg <b>opgestaan</b>.</div></details>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== SPESIALE ===== -->
+  <details class="topic" id="spesiaal">
+    <summary><span class="num">4</span> Spesiale werkwoorde <span class="gl">&nbsp;(het, is)</span></summary>
+    <div class="body">
+      <div class="why">
+        <h4>💡 In English — what &amp; why</h4>
+        <p><b>What it means:</b> <i>het</i> = have, <i>is</i> = is/are. These two don't follow the normal rules.</p>
+        <p><b>Why:</b> the most-used verbs in <b>every</b> language are irregular because we say them so often. English has <b>is→was</b> and <b>have→had</b> — and Afrikaans matches almost perfectly: <b>is→was</b>, <b>het→gehad</b>. Don't hunt for logic; just learn these two like you already learned was/had.</p>
+      </div>
+      <p>Two verbs are irregular — <b>just memorise them</b>:</p>
+      <div class="scroll"><table>
+        <tr><th>Teenwoordig</th><th>Verlede</th><th>Toekomend</th></tr>
+        <tr><td class="af">Ek het 'n hond.</td><td class="af">Ek het 'n hond <mark class="p">gehad</mark>.</td><td class="af">Ek sal 'n hond <mark class="f">hê</mark>.</td></tr>
+        <tr><td class="af">Ek is honger.</td><td class="af">Ek <mark class="p">was</mark> honger.</td><td class="af">Ek sal honger <mark class="f">wees</mark>.</td></tr>
+      </table></div>
+      <div class="rule"><b>Onthou:</b> het → <b>gehad</b> → <b>hê</b> &nbsp;·&nbsp; is → <b>was</b> → <b>wees</b></div>
+    </div>
+  </details>
+
+  <!-- ===== DAWN → TOE ===== -->
+  <details class="topic" id="dawn">
+    <summary><span class="num">5</span> DAWN → TOE <span class="gl">&nbsp;(voegwoorde)</span></summary>
+    <div class="body">
+      <div class="why">
+        <h4>💡 In English — what &amp; why</h4>
+        <p><b>What it means:</b> these are <b>joining words</b> that link two ideas — <i>dan</i> (then), <i>as</i> (when/if), <i>wanneer</i> (when), <i>nou</i> (now).</p>
+        <p><b>Why they become TOE:</b> when you tell a story about the <b>past</b>, Afrikaans swaps all of them for <b>toe</b> (= "then / at that time") — exactly like English storytelling: "I played; <b>then</b> I went home."</p>
+        <p><b>The one catch:</b> right after <b>toe</b>, the verb hops <b>in front of</b> the subject → <i>toe <b>het ek</b></i> (not "toe ek het"). That little flip is the signal that says "this is past-tense storytelling."</p>
+      </div>
+      <div class="rule">The joining words <b>D</b>an · <b>A</b>s · <b>W</b>anneer · <b>N</b>ou&nbsp; (=<b>DAWN</b>) all become <b>TOE</b> in the past tense. After <b>toe</b> the verb jumps in front of the subject: <span class="af">…toe <b>het ek</b>…</span></div>
+      <div class="tense t-now"><span class="lbl">Teenwoordig</span><span class="af">Ek speel sport, <u>dan</u> gaan ek huis toe.</span></div>
+      <div class="tense t-past"><span class="lbl">Verlede</span><span class="af">Ek het sport gespeel; <mark class="p">toe het ek</mark> huis toe gegaan.</span></div>
+      <div class="tense t-fut"><span class="lbl">Toekomend</span><span class="af">Ek sal sport speel; <u>dan</u> sal ek huis toe gaan.</span></div>
+      <div class="quiz">
+        <p class="q">Oefen — verlede tyd:</p>
+        <ol><li>Ek maak kos, dan eet die familie saam.</li></ol>
+        <details class="ans"><summary></summary><div class="a">Ek het kos gemaak; <b>toe het</b> die familie saam <b>geëet</b>.</div></details>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== VOORSETSELS ===== -->
+  <details class="topic" id="voorsetsels">
+    <summary><span class="num">6</span> Voorsetsels <span class="gl">&nbsp;(verhoudingswoorde)</span></summary>
+    <div class="body">
+      <div class="why">
+        <h4>💡 Why OP vs VIR? (read this!)</h4>
+        <p><b>Honest answer: there is NO rule</b> — and knowing that is the secret. These are <b>fixed pairs you memorise</b>, exactly like in English.</p>
+        <p>In English we say "proud <b>OF</b>", "afraid <b>OF</b>", "good <b>AT</b>", "interested <b>IN</b>" — never "proud for" or "good on." If someone asked you <i>why</i> it's "OF", you couldn't say — it's just the set phrase you grew up with. <b>Afrikaans is the same:</b> trots <b>OP</b> (proud), lief <b>VIR</b> (fond of), bang <b>VIR</b> (afraid).</p>
+        <p><b>So the trick:</b> don't translate the little word. Learn the <b>whole chunk as one word</b> — like the single item "proud-of." The test shows <i>trots ___</i> and you just recall its partner: <i>op</i>.</p>
+        <p class="par">🔗 English changes the little word every time too — proud <b>of</b>, listen <b>to</b>, worried <b>about</b>, good <b>at</b> — and you handle it without thinking. Afrikaans is no harder; it's just a new set of pairs to drill on the flashcards.</p>
+      </div>
+      <h3>🔑 Die verwarrende drie: VAN · OP · VIR</h3>
+      <p>They all feel similar, so group them by the <b>kind of feeling</b> — that's the easiest way to remember which goes where:</p>
+      <div class="pdec">
+        <div class="pcard p-van">
+          <h5>VAN <span class="lit">letterlik = from / of</span></h5>
+          <p>Where a feeling <b>comes from</b>, and "fond of":<br>
+            <span class="ex">hou VAN</span> (like) · <span class="ex">beskuldig VAN</span> (accuse of) · <span class="ex">huil VAN vreugde</span> (cry from joy) · <span class="ex">bewe VAN koue</span> (tremble from cold)</p>
+          <span class="hook">🧠 VAN = FROM / OF → the cause or source</span>
+        </div>
+        <div class="pcard p-op">
+          <h5>OP <span class="lit">letterlik = on / upon</span></h5>
+          <p>Admiration or fixation you "place <b>on</b>" someone:<br>
+            <span class="ex">trots OP</span> (proud of) · <span class="ex">jaloers OP</span> (jealous of) · <span class="ex">verlief OP</span> (in love with) · <span class="ex">versot OP</span> (crazy about)</p>
+          <span class="hook">🧠 OP = ON → you put your feeling ON them</span>
+        </div>
+        <div class="pcard p-vir">
+          <h5>VIR <span class="lit">letterlik = for</span></h5>
+          <p>A strong reaction aimed <b>at</b> someone — love, fear, anger:<br>
+            <span class="ex">lief VIR</span> (love) · <span class="ex">bang VIR</span> (afraid of) · <span class="ex">kwaad VIR</span> (angry at) · <span class="ex">skrik VIR</span> (startled by)</p>
+          <span class="hook">🧠 VIR = FOR → emotion aimed AT a person</span>
+        </div>
+        <div class="pcard p-other">
+          <h5>…en die ander drie</h5>
+          <p><b>AAN</b> = to/on → connect &amp; attach: <span class="ex">dink AAN</span> (think of), <span class="ex">behoort AAN</span> (belong to), <span class="ex">gewoond AAN</span> (used to).</p>
+          <p><b>NA</b> = to/after → reach toward: <span class="ex">luister NA</span> (listen to), <span class="ex">kyk NA</span> (look at), <span class="ex">verlang NA</span> (long for).</p>
+          <p><b>OOR</b> = over/about → a topic: <span class="ex">praat OOR</span> (talk about), <span class="ex">bekommerd OOR</span> (worried about), <span class="ex">stry OOR</span> (argue about).</p>
+        </div>
+      </div>
+      <div class="why" style="background:#fff7ed;border-color:#fcdcb4">
+        <h4 style="color:#c2680a">⚠️ Die slim paar (the sneaky one)</h4>
+        <p><b>lief VIR</b> = to love / be fond of — but <b>verlief OP</b> = to be <i>in love</i> with (a crush). Same idea of love, different little word. Just learn both as whole phrases.</p>
+      </div>
+
+      <p>The full reference below — <b>learn each as a whole expression</b> (<span class="af">trots <u>op</u></span>, not just "op"). <span class="star">★</span> = comes up a lot.</p>
+      <div class="vgrid">
+
+        <div class="vbox"><h4>AAN</h4><ul>
+          <li><span class="star">★</span> <b>dink aan</b> · geheg aan · behoort aan</li>
+          <li>klop aan · neem deel aan · glo aan</li>
+          <li>verslaaf aan · gewoond aan · herinner aan</li>
+          <li>aan die einde · aan tafel · aan die kant maak <span class="gl">(tidy)</span></li>
+        </ul></div>
+
+        <div class="vbox"><h4>OP</h4><ul>
+          <li><span class="star">★</span> <b>trots op</b> · <b>verlief op</b> · jaloers op</li>
+          <li>versot op · op skool · op pad</li>
+          <li>op die oomblik · op die ou end</li>
+        </ul></div>
+
+        <div class="vbox"><h4>VIR</h4><ul>
+          <li><span class="star">★</span> <b>lief vir</b> · <b>bang vir</b> · kwaad vir</li>
+          <li>skrik vir · stap vir stap · een vir een</li>
+        </ul></div>
+
+        <div class="vbox"><h4>VAN</h4><ul>
+          <li><span class="star">★</span> <b>hou van</b> · beskuldig van moord</li>
+          <li>bewe van koue/woede · huil van vreugde</li>
+          <li>van plan om · van vandag af</li>
+        </ul></div>
+
+        <div class="vbox"><h4>MET</h4><ul>
+          <li><span class="star">★</span> <b>getroud met</b> · <b>tevrede met</b></li>
+          <li>praat met · speel met · met vakansie</li>
+          <li>gelukwens met · met opset</li>
+        </ul></div>
+
+        <div class="vbox"><h4>NA</h4><ul>
+          <li><span class="star">★</span> <b>luister na</b> · <b>kyk na</b> · verlang na</li>
+          <li>lyk na · aard na · soek na</li>
+          <li>na skool <span class="gl">(after school)</span> · sien uit na</li>
+        </ul></div>
+
+        <div class="vbox"><h4>OOR</h4><ul>
+          <li><span class="star">★</span> <b>bekommerd oor</b> · praat oor iets</li>
+          <li>baklei oor · stry oor <span class="gl">(argue about)</span> · kla oor</li>
+          <li>skaam oor · tien oor sewe · oor 'n uur</li>
+        </ul></div>
+
+        <div class="vbox"><h4>IN</h4><ul>
+          <li><span class="star">★</span> <b>belang stel in</b> · in hegtenis neem</li>
+          <li>in die rede val · in verband met</li>
+          <li>in plaas van · in die steek laat · in die huwelik tree</li>
+        </ul></div>
+
+        <div class="vbox"><h4>OM</h4><ul>
+          <li>roep om hulp · smeek om genade</li>
+          <li>doen aansoek om <span class="gl">(apply for)</span> · om agtuur</li>
+          <li>om die hoek · om hierdie rede</li>
+        </ul></div>
+
+        <div class="vbox"><h4>BY</h4><ul>
+          <li>bly by · by die huis · kuier by</li>
+          <li>kom by die plek aan</li>
+        </ul></div>
+
+        <div class="vbox"><h4>UIT</h4><ul>
+          <li>bestaan uit · uit afguns</li>
+          <li>leer dit uit jou kop · trek jou klere uit</li>
+          <li>kyk by die venster uit</li>
+        </ul></div>
+
+        <div class="vbox"><h4>TOT</h4><ul>
+          <li>van … tot … <span class="gl">(from…until)</span></li>
+          <li>tot my spyt · tot my verbasing</li>
+          <li>tot my skande <span class="gl">(to my shame)</span> · tot die dood</li>
+        </ul></div>
+
+        <div class="vbox"><h4>TEEN · AGTER · BO · PER · TE · TEN</h4><ul>
+          <li>teen die muur · teen my sin · teen 'n hoë snelheid</li>
+          <li>agter slot en grendel · agter tralies</li>
+          <li>verkies koffie bo tee · per motor/trein</li>
+          <li>te voet/perd · ten spyte van · ten minste · ter wille van</li>
+        </ul></div>
+
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== TRAPPE ===== -->
+  <details class="topic" id="trappe">
+    <summary><span class="num">7</span> Trappe van vergelyking <span class="gl">&nbsp;(comparison)</span></summary>
+    <div class="body">
+      <div class="why">
+        <h4>💡 In English — what &amp; why</h4>
+        <p><b>What it means:</b> comparing things — <b>big, bigger, biggest</b>. Afrikaans: <i>groot, groter, grootste</i>.</p>
+        <p><b>Why -er / -ste:</b> it's the <b>same as English -er / -est</b> (tall → taller → tallest). The spelling hiccups (<i>hoog → hoër</i>, <i>lief → liewer</i>) just keep it sounding right — like English <b>happy → happier</b> (the y turns to i).</p>
+        <p class="par">🔗 The irregulars are the <b>same words English breaks too</b>: goed/beter/beste = <b>good/better/best</b> (you'd never say "gooder"!), and baie/meer/meeste = <b>many/more/most</b>. Know the English odd ones → you know which Afrikaans ones to memorise.</p>
+      </div>
+      <p><b>Stellend</b> (groot) → <b>Vergrotend</b> (groter <i>as</i>) → <b>Oortreffend</b> (die grootste). Normally add <b>-er</b> and <b>-ste</b>. But watch the spelling rules:</p>
+      <div class="scroll"><table>
+        <tr><th>As die woord eindig op…</th><th>Reël</th><th>Voorbeeld</th></tr>
+        <tr><td>-r</td><td>+ <b>-der</b></td><td class="af">ver → verder · duur → duurder</td></tr>
+        <tr><td>kort vokaal + g</td><td>+ <b>-ter</b></td><td class="af">sleg → slegter · lig → ligter</td></tr>
+        <tr><td>lang vokaal + g/d</td><td>g/d <b>val weg</b></td><td class="af">hoog → hoër · koud → kouer</td></tr>
+        <tr><td>-f</td><td>+ <b>-wer</b></td><td class="af">grof → growwer · lief → liewer</td></tr>
+        <tr><td>-s</td><td><b>dubbel ss</b> (oortreffend)</td><td class="af">vars → varsste · fluks → fluksste</td></tr>
+      </table></div>
+      <div class="rule"><b>Meer &amp; mees:</b> long words ending in <b>-e</b> use <b>meer / mees</b>:<br>
+        <span class="af">opgewonde → meer opgewonde → mees opgewonde</span> <span class="gl">(also: tevrede, gespanne, beskeie, volwasse)</span></div>
+
+      <h3>Uitsonderings <span class="en">— learn by heart!</span></h3>
+      <div class="scroll"><table>
+        <tr><th>Stellend</th><th>Vergrotend</th><th>Oortreffend</th></tr>
+        <tr><td class="af">goed</td><td class="af">beter</td><td class="af">beste</td></tr>
+        <tr><td class="af">baie</td><td class="af">meer</td><td class="af">die meeste</td></tr>
+        <tr><td class="af">min / bietjie</td><td class="af">minder</td><td class="af">die minste</td></tr>
+        <tr><td class="af">dikwels</td><td class="af">meermale</td><td class="af">die meeste</td></tr>
+        <tr><td class="af">nuut</td><td class="af">nuwer</td><td class="af">nuutste</td></tr>
+        <tr><td class="af">slu</td><td class="af">sluwer</td><td class="af">sluuste</td></tr>
+        <tr><td class="af">kwaad</td><td class="af">kwater</td><td class="af">kwaadste</td></tr>
+        <tr><td class="af">kwaai</td><td class="af">kwaaier</td><td class="af">kwaaiste</td></tr>
+        <tr><td class="af">graag</td><td class="af">liewer</td><td class="af">graagste</td></tr>
+        <tr><td class="af">lank</td><td class="af">langer</td><td class="af">langste</td></tr>
+        <tr><td class="af">jonk</td><td class="af">jonger</td><td class="af">jongste</td></tr>
+      </table></div>
+      <div class="quiz">
+        <p class="q">Oefen — vul in:</p>
+        <ol>
+          <li>Hierdie toets is ___ (sleg) as die vorige een.</li>
+          <li>Sy is die ___ (goed) in die klas.</li>
+          <li>Die berg is ___ (hoog) as die heuwel.</li>
+        </ol>
+        <details class="ans"><summary></summary><div class="a">1. <b>slegter</b> as &nbsp; 2. die <b>beste</b> &nbsp; 3. <b>hoër</b> as</div></details>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== OEFEN HUB ===== -->
+  <details class="topic" id="cue" open>
+    <summary><span class="num">🃏</span> Oefen <span class="gl">&nbsp;(leer &amp; toets)</span></summary>
+    <div class="body">
+      <div class="modes">
+        <button class="mode on" data-mode="flip">🃏 Flitskaarte</button>
+        <button class="mode" data-mode="quiz">✍️ Vasvra</button>
+      </div>
+      <p class="hint">Kies 'n onderwerp om net daardie kaarte/vrae te kry:</p>
+      <div class="filters" id="filters"></div>
+
+      <div id="flipView">
+        <div class="cuebar">
+          <button class="btn ghost" onclick="flipAll(true)">Flip almal</button>
+          <button class="btn ghost" onclick="flipAll(false)">Reset</button>
+          <button class="btn ghost" onclick="shuffleFlip()">🔀 Skommel</button>
+        </div>
+        <p class="hint" id="cueCount"></p>
+        <div class="cuegrid" id="cuegrid"></div>
+      </div>
+
+      <div id="quizView" style="display:none">
+        <div class="score"><span id="scoreTxt">Telling: 0 / 0</span>
+          <span class="qbtns">
+            <button class="btn ghost" onclick="startQuiz()">🔀 Skommel</button>
+            <button class="btn ghost" onclick="startQuiz()">↺ Begin oor</button>
+          </span></div>
+        <div class="qcard" id="qcard"></div>
+      </div>
+    </div>
+  </details>
+
+  <footer>
+    📱 <b>Save to phone:</b> open this link in Safari/Chrome → Share → <b>Add to Home Screen</b>.<br>
+    Built from your son's own textbook pages · ask me to add more practice or print a paper version.
+  </footer>
+</div>
+
+<script>
+  // [topic, front, back]
+  var CARDS = [
+    // ---- Tye ----
+    ["Tye","Verlede: «Ek loop.»","Ek het geloop."],
+    ["Tye","Verlede: «Sy eet.»","Sy het geëet."],
+    ["Tye","Verlede: «Hulle speel.»","Hulle het gespeel."],
+    ["Tye","Verlede: «Ons werk.»","Ons het gewerk."],
+    ["Tye","Verlede: «Jy lees.»","Jy het gelees."],
+    ["Tye","Verlede: «Hy drink melk.»","Hy het melk gedrink."],
+    ["Tye","Verlede: «Ek koop brood.»","Ek het brood gekoop."],
+    ["Tye","Verlede: «Sy skryf 'n brief.»","Sy het 'n brief geskryf."],
+    ["Tye","Toekomend: «Ek loop.»","Ek sal loop."],
+    ["Tye","Toekomend: «Sy eet.»","Sy sal eet."],
+    ["Tye","Geen ge-: «verstaan»","het verstaan"],
+    ["Tye","Geen ge-: «ontmoet»","het ontmoet"],
+    ["Tye","Geen ge-: «gebruik»","het gebruik"],
+    ["Tye","Geen ge-: «begin»","het begin"],
+    ["Tye","Geen ge-: «vertel»","het vertel"],
+    ["Tye","Geen ge-: «besluit»","het besluit"],
+    // ---- Hulpww ----
+    ["Hulpww","moet → verlede","moes"],
+    ["Hulpww","kan → verlede","kon"],
+    ["Hulpww","wil → verlede","wou"],
+    ["Hulpww","sal → verlede","sou"],
+    ["Hulpww","mag → verlede","mog"],
+    ["Hulpww","Verlede: «Ek moet gaan.»","Ek moes gaan."],
+    ["Hulpww","Verlede: «Hy kan swem.»","Hy kon swem."],
+    ["Hulpww","Verlede: «Sy wil slaap.»","Sy wou slaap."],
+    // ---- Skeibaar ----
+    ["Skeibaar","Verlede: «oopmaak»","het oopgemaak"],
+    ["Skeibaar","Verlede: «toemaak»","het toegemaak"],
+    ["Skeibaar","Verlede: «skoonmaak»","het skoongemaak"],
+    ["Skeibaar","Verlede: «opstaan»","het opgestaan"],
+    ["Skeibaar","Verlede: «aantrek»","het aangetrek"],
+    ["Skeibaar","Verlede: «uittrek»","het uitgetrek"],
+    ["Skeibaar","Verlede: «afwas»","het afgewas"],
+    ["Skeibaar","Verlede: «wegloop»","het weggeloop"],
+    ["Skeibaar","Verlede: «terugkom»","het teruggekom"],
+    ["Skeibaar","Verlede: «inklim»","het ingeklim"],
+    // ---- het/is ----
+    ["het/is","het → verlede","gehad"],
+    ["het/is","het → toekomend","sal hê"],
+    ["het/is","is → verlede","was"],
+    ["het/is","is → toekomend","sal wees"],
+    ["het/is","Verlede: «Ek het 'n hond.»","Ek het 'n hond gehad."],
+    ["het/is","Verlede: «Sy is moeg.»","Sy was moeg."],
+    ["het/is","Toekomend: «Ek is honger.»","Ek sal honger wees."],
+    // ---- DAWN ----
+    ["DAWN","dan / as / wanneer / nou → verlede","toe"],
+    ["DAWN","Woordorde ná «toe»","toe + werkwoord + ek"],
+    ["DAWN","Verlede: «…dan gaan ek huis toe.»","…toe het ek huis toe gegaan."],
+    // ---- Voorsetsels ----
+    ["Voorsetsels","trots ___","trots OP"],
+    ["Voorsetsels","lief ___","lief VIR"],
+    ["Voorsetsels","bang ___","bang VIR"],
+    ["Voorsetsels","hou ___","hou VAN"],
+    ["Voorsetsels","dink ___","dink AAN"],
+    ["Voorsetsels","luister ___","luister NA"],
+    ["Voorsetsels","kyk ___","kyk NA"],
+    ["Voorsetsels","bekommerd ___","bekommerd OOR"],
+    ["Voorsetsels","getroud ___","getroud MET"],
+    ["Voorsetsels","tevrede ___","tevrede MET"],
+    ["Voorsetsels","jaloers ___","jaloers OP"],
+    ["Voorsetsels","verlief ___","verlief OP"],
+    ["Voorsetsels","kwaad ___","kwaad VIR"],
+    ["Voorsetsels","skrik ___","skrik VIR"],
+    ["Voorsetsels","glo ___","glo AAN"],
+    ["Voorsetsels","gewoond ___","gewoond AAN"],
+    ["Voorsetsels","verlang ___","verlang NA"],
+    ["Voorsetsels","beskuldig ___ moord","beskuldig VAN"],
+    ["Voorsetsels","belang stel ___","belang stel IN"],
+    ["Voorsetsels","verlief ___","verlief OP"],
+    ["Voorsetsels","jaloers ___","jaloers OP"],
+    ["Voorsetsels","versot ___","versot OP"],
+    ["Voorsetsels","huil ___ vreugde","huil VAN vreugde"],
+    ["Voorsetsels","bewe ___ koue","bewe VAN koue"],
+    ["Voorsetsels","bestaan ___","bestaan UIT"],
+    // ---- Trappe ----
+    ["Trappe","goed, ___, ___","beter, beste"],
+    ["Trappe","baie, ___, ___","meer, die meeste"],
+    ["Trappe","min, ___, ___","minder, die minste"],
+    ["Trappe","sleg, ___, ___","slegter, slegste"],
+    ["Trappe","hoog, ___, ___","hoër, hoogste"],
+    ["Trappe","lief, ___, ___","liewer, liefste"],
+    ["Trappe","grof → vergrotend","growwer"],
+    ["Trappe","vars → oortreffend","varsste"],
+    ["Trappe","nuut, ___, ___","nuwer, nuutste"],
+    ["Trappe","slu, ___, ___","sluwer, sluuste"],
+    ["Trappe","kwaad, ___, ___","kwater, kwaadste"],
+    ["Trappe","kwaai, ___, ___","kwaaier, kwaaiste"],
+    ["Trappe","graag, ___, ___","liewer, graagste"],
+    ["Trappe","lank, ___, ___","langer, langste"],
+    ["Trappe","jonk, ___, ___","jonger, jongste"],
+    ["Trappe","ver → vergrotend","verder"],
+    ["Trappe","duur → vergrotend","duurder"]
+  ];
+
+  // {t:topic, q:question, o:[options], a:correct index}
+  var QUIZ = [
+    {t:"Tye",q:"Verlede tyd van «Ek speel rugby.»",o:["Ek het rugby gespeel.","Ek speel rugby gehad.","Ek sal rugby speel.","Ek het rugby speel."],a:0},
+    {t:"Tye",q:"Toekomende tyd van «Sy eet 'n appel.»",o:["Sy het 'n appel geëet.","Sy sal 'n appel eet.","Sy eet 'n appel gehad.","Sy was 'n appel."],a:1},
+    {t:"Tye",q:"Watter werkwoord kry GEEN ge- in die verlede tyd?",o:["loop","verstaan","speel","werk"],a:1},
+    {t:"Tye",q:"Verlede tyd van «Hy gebruik die foon.»",o:["Hy het die foon gegebruik.","Hy het die foon gebruik.","Hy gebruik die foon gehad.","Hy sal die foon gebruik."],a:1},
+    {t:"Tye",q:"Verlede tyd van «Ons werk hard.»",o:["Ons het hard gewerk.","Ons werk hard gehad.","Ons sal hard werk.","Ons was hard werk."],a:0},
+    {t:"Hulpww",q:"«Ek moet werk.» in die verlede tyd:",o:["Ek moes werk.","Ek het gewerk.","Ek sal werk.","Ek moet gewerk."],a:0},
+    {t:"Hulpww",q:"«kan» word in die verlede tyd:",o:["kon","gekan","sal kan","kan gehad"],a:0},
+    {t:"Hulpww",q:"«wil» → verlede tyd:",o:["wou","gewil","sal wil","wil gehad"],a:0},
+    {t:"Hulpww",q:"«Hy sal kom.» — watter tyd is dit?",o:["Verlede","Teenwoordig","Toekomend","Geen"],a:2},
+    {t:"Skeibaar",q:"Verlede tyd van «Ek maak die deur oop.»",o:["Ek het die deur geoopmaak.","Ek het die deur oopgemaak.","Ek het die deur oop gemaak.","Ek maak die deur oopgemaak."],a:1},
+    {t:"Skeibaar",q:"Verlede tyd van «Hy staan vroeg op.»",o:["Hy het vroeg geopstaan.","Hy het vroeg op gestaan.","Hy het vroeg opgestaan.","Hy staan vroeg opgestaan."],a:2},
+    {t:"Skeibaar",q:"Verlede tyd van «Sy trek haar skoene aan.»",o:["Sy het haar skoene aangetrek.","Sy het haar skoene geaantrek.","Sy het haar skoene aan getrek.","Sy sal haar skoene aantrek."],a:0},
+    {t:"het/is",q:"Verlede tyd van «Ek het 'n hond.»",o:["Ek het 'n hond gehad.","Ek het 'n hond gehet.","Ek was 'n hond.","Ek sal 'n hond hê."],a:0},
+    {t:"het/is",q:"Verlede tyd van «Sy is honger.»",o:["Sy het honger gehad.","Sy was honger.","Sy is honger gewees.","Sy sal honger wees."],a:1},
+    {t:"het/is",q:"Toekomende tyd van «Ek het 'n hond.»",o:["Ek sal 'n hond hê.","Ek sal 'n hond gehad.","Ek het 'n hond hê.","Ek sal 'n hond het."],a:0},
+    {t:"DAWN",q:"In die verlede tyd word «dan / as / wanneer / nou»:",o:["toe","het","sal","was"],a:0},
+    {t:"DAWN",q:"Korrekte verlede tyd: «Ek het gespeel; ___ het ek gaan slaap.»",o:["dan","toe","as","wanneer"],a:1},
+    {t:"Voorsetsels",q:"Sy is baie trots ___ haar seun.",o:["op","aan","vir","van"],a:0},
+    {t:"Voorsetsels",q:"Ek is lief ___ my ma.",o:["vir","op","aan","na"],a:0},
+    {t:"Voorsetsels",q:"Hy is bang ___ honde.",o:["vir","van","oor","aan"],a:0},
+    {t:"Voorsetsels",q:"Ek hou ___ sjokolade.",o:["van","aan","op","vir"],a:0},
+    {t:"Voorsetsels",q:"Luister ___ die onderwyser!",o:["na","aan","vir","op"],a:0},
+    {t:"Voorsetsels",q:"Dink ___ jou toekoms.",o:["aan","op","na","oor"],a:0},
+    {t:"Voorsetsels",q:"My ouers is getroud ___ mekaar.",o:["met","aan","van","op"],a:0},
+    {t:"Voorsetsels",q:"Ek is bekommerd ___ die toets.",o:["oor","van","aan","vir"],a:0},
+    {t:"Voorsetsels",q:"Sy is verlief ___ die nuwe seun.",o:["op","vir","van","aan"],a:0},
+    {t:"Voorsetsels",q:"Ons huil ___ vreugde.",o:["van","vir","op","oor"],a:0},
+    {t:"Voorsetsels",q:"Hy is kwaad ___ sy suster.",o:["vir","op","van","aan"],a:0},
+    {t:"Voorsetsels",q:"Die kinders is jaloers ___ mekaar.",o:["op","vir","van","na"],a:0},
+    {t:"Voorsetsels",q:"Praat ___ die probleem met jou ouers.",o:["oor","van","op","aan"],a:0},
+    {t:"Voorsetsels",q:"Ek is versot ___ sjokolade.",o:["op","vir","van","aan"],a:0},
+    {t:"Voorsetsels",q:"Die polisie het hom ___ diefstal beskuldig.",o:["van","vir","op","oor"],a:0},
+    {t:"Voorsetsels",q:"Sy bewe ___ die koue.",o:["van","vir","op","oor"],a:0},
+    {t:"Trappe",q:"«goed» → vergrotend → oortreffend:",o:["goeder, goedste","beter, beste","meer goed, mees goed","gouer, gouste"],a:1},
+    {t:"Trappe",q:"«hoog» in die vergrotende trap:",o:["hooger","hoër","hoogter","meer hoog"],a:1},
+    {t:"Trappe",q:"«lief» in die vergrotende trap:",o:["liefer","liewer","liefder","meer lief"],a:1},
+    {t:"Trappe",q:"«baie» → vergrotend → oortreffend:",o:["baier, baieste","meer, die meeste","veel, veelste","baider, baidste"],a:1},
+    {t:"Trappe",q:"«lank» in die oortreffende trap:",o:["langste","lankste","langer","mees lank"],a:0},
+    {t:"Trappe",q:"«sleg» in die vergrotende trap:",o:["slegter","sleger","slegger","meer sleg"],a:0}
+  ];
+
+  var TOPICS = ["Alle","Tye","Hulpww","Skeibaar","het/is","DAWN","Voorsetsels","Trappe"];
+  var mode = 'flip', topic = 'Alle';
+
+  // build filter chips
+  var fwrap = document.getElementById('filters');
+  TOPICS.forEach(function(t){
+    var b = document.createElement('button');
+    b.className = 'filter' + (t==='Alle'?' on':'');
+    b.textContent = t; b.dataset.topic = t;
+    b.addEventListener('click', function(){
+      topic = t;
+      document.querySelectorAll('.filter').forEach(function(x){ x.classList.toggle('on', x.dataset.topic===t); });
+      render();
+    });
+    fwrap.appendChild(b);
+  });
+
+  // mode tabs
+  document.querySelectorAll('.mode').forEach(function(m){
+    m.addEventListener('click', function(){
+      mode = m.dataset.mode;
+      document.querySelectorAll('.mode').forEach(function(x){ x.classList.toggle('on', x===m); });
+      document.getElementById('flipView').style.display = mode==='flip'?'':'none';
+      document.getElementById('quizView').style.display = mode==='quiz'?'':'none';
+      render();
+    });
+  });
+
+  function shuffle(arr){
+    for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
+    return arr;
+  }
+
+  // ---- FLIP MODE ----
+  function renderFlip(){
+    var data = topic==='Alle' ? CARDS.slice() : CARDS.filter(function(c){ return c[0]===topic; });
+    var grid = document.getElementById('cuegrid'); grid.innerHTML = '';
+    data.forEach(function(c){
+      var b = document.createElement('button'); b.className='cue'; b.type='button';
+      b.innerHTML = '<div class="in"><div class="f fr"><span class="tag">'+c[0]+'</span>'+c[1]+'</div>'
+        + '<div class="f bk">'+c[2]+'</div></div>';
+      b.addEventListener('click', function(){ b.classList.toggle('flip'); });
+      grid.appendChild(b);
+    });
+    document.getElementById('cueCount').textContent = data.length + ' kaarte · tik om te draai';
+  }
+  function flipAll(on){ document.querySelectorAll('.cue').forEach(function(el){ el.classList.toggle('flip', on); }); }
+  function shuffleFlip(){ shuffle(CARDS); renderFlip(); }
+
+  // ---- QUIZ MODE ----
+  var qData=[], qi=0, score=0, answered=false;
+  function startQuiz(){
+    qData = topic==='Alle' ? QUIZ.slice() : QUIZ.filter(function(q){ return q.t===topic; });
+    shuffle(qData); qi=0; score=0; answered=false; renderQuestion();
+  }
+  function renderQuestion(){
+    var c = document.getElementById('qcard');
+    document.getElementById('scoreTxt').textContent = 'Telling: ' + score + ' / ' + qData.length;
+    if(qData.length===0){ c.innerHTML='<p class="hint">Geen vrae vir hierdie onderwerp nie.</p>'; return; }
+    if(qi>=qData.length){
+      var pct = Math.round(score/qData.length*100);
+      var emo = pct>=80?'🏆':(pct>=50?'👍':'💪');
+      c.innerHTML = '<div class="qdone"><div class="em">'+emo+'</div><div class="big">'+score+' / '+qData.length+'</div>'
+        + '<p>'+pct+'% reg</p><button class="btn" onclick="startQuiz()">↺ Probeer weer</button></div>';
+      return;
+    }
+    var q = qData[qi]; answered=false;
+    q._opts = shuffle(q.o.map(function(t,i){ return {t:t, correct:(i===q.a)}; }));
+    var html = '<div class="qprog">Vraag '+(qi+1)+' van '+qData.length+' · '+q.t+'</div><div class="qtext">'+q.q+'</div>';
+    q._opts.forEach(function(opt,idx){ html += '<button class="opt" data-i="'+idx+'">'+opt.t+'</button>'; });
+    html += '<div class="qnext" id="qnext"></div>';
+    c.innerHTML = html;
+    c.querySelectorAll('.opt').forEach(function(btn){ btn.addEventListener('click', function(){ choose(btn,q); }); });
+  }
+  function choose(btn,q){
+    if(answered) return; answered=true;
+    var chosen = parseInt(btn.dataset.i,10);
+    document.querySelectorAll('#qcard .opt').forEach(function(o,idx){
+      if(q._opts[idx].correct) o.classList.add('correct');
+      else if(idx===chosen) o.classList.add('wrong');
+      else o.classList.add('dim');
+    });
+    if(q._opts[chosen].correct) score++;
+    document.getElementById('scoreTxt').textContent = 'Telling: ' + score + ' / ' + qData.length;
+    var label = (qi+1>=qData.length) ? 'Klaar →' : 'Volgende →';
+    document.getElementById('qnext').innerHTML = '<button class="btn" id="nextBtn">'+label+'</button>';
+    document.getElementById('nextBtn').addEventListener('click', function(){ qi++; renderQuestion(); });
+  }
+
+  function render(){ if(mode==='flip') renderFlip(); else startQuiz(); }
+  render();
+
+  /* ============ DYSLEXIA / EASY-READ SETTINGS ============ */
+  var baseSize = 16;
+  function setSize(px){ baseSize = Math.min(22, Math.max(14, px)); document.body.style.fontSize = baseSize + 'px'; }
+  document.getElementById('setMinus').onclick = function(){ setSize(baseSize - 1); };
+  document.getElementById('setPlus').onclick  = function(){ setSize(baseSize + 1); };
+  document.getElementById('setEasy').onclick = function(){
+    this.classList.toggle('on'); document.body.classList.toggle('easy');
+  };
+  document.getElementById('setBionic').onclick = function(){
+    var on = !document.body.classList.contains('bionic');
+    this.classList.toggle('on', on);
+    document.body.classList.toggle('bionic', on);
+    if(on) bionicAll();
+  };
+
+  /* bold the front of each word to guide the eye (bionic reading) */
+  function bionicAll(){
+    document.querySelectorAll('.body p, .rule, .recap-item, .tense, .body h3').forEach(bionicProcess);
+  }
+  function bionicProcess(root){
+    if(root.dataset.bionic) return;
+    root.dataset.bionic = '1';
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = n.parentNode;
+        if(p && (p.tagName==='SCRIPT' || p.tagName==='STYLE' || (p.classList && p.classList.contains('bw'))))
+          return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = []; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(tn){
+      var frag = document.createDocumentFragment();
+      tn.nodeValue.split(/(\s+)/).forEach(function(tok){
+        var m = tok.match(/[A-Za-zÀ-ÿ]+/);
+        if(!m){ frag.appendChild(document.createTextNode(tok)); return; }
+        var word = m[0], idx = tok.indexOf(word);
+        var cut = Math.max(1, Math.round(word.length * 0.45));
+        var span = document.createElement('span'); span.className = 'bw';
+        if(idx) span.appendChild(document.createTextNode(tok.slice(0, idx)));
+        var b = document.createElement('b'); b.textContent = word.slice(0, cut);
+        span.appendChild(b);
+        span.appendChild(document.createTextNode(word.slice(cut) + tok.slice(idx + word.length)));
+        frag.appendChild(span);
+      });
+      tn.parentNode.replaceChild(frag, tn);
+    });
+  }
+
+  /* ============ READ ALOUD — pick the best voice ============ */
+  var synth = window.speechSynthesis || null;
+  var chosenVoice = null, rate = 0.9;
+
+  function vScore(v){
+    var n = (v.name||'').toLowerCase(), l = v.lang||'', s = 0;
+    if(/^af/i.test(l)) s += 100;            // Afrikaans = best
+    else if(/^nl/i.test(l)) s += 60;        // Dutch = closest sound
+    else if(/^en[-_]?za/i.test(l)) s += 32; // SA English
+    else if(/^en/i.test(l)) s += 20;
+    if(/enhanced|premium|neural|natural|google|siri|wavenet|eloquence/.test(n)) s += 18; // high-quality engines
+    if(v.localService === false) s += 4;
+    return s;
+  }
+  function isHQ(v){ return /enhanced|premium|neural|natural|google|siri|wavenet/.test((v.name||'').toLowerCase()); }
+
+  function buildVoices(){
+    if(!synth) return;
+    var vs = (synth.getVoices()||[]).slice();
+    if(!vs.length) return;
+    vs.sort(function(a,b){ return vScore(b) - vScore(a); });
+    var sel = document.getElementById('voiceSel'); sel.innerHTML = '';
+    vs.forEach(function(v){
+      var o = document.createElement('option');
+      o.value = v.name + '|' + v.lang;
+      o.textContent = v.name + ' · ' + v.lang + (isHQ(v) ? ' ⭐' : '');
+      sel.appendChild(o);
+    });
+    if(!chosenVoice) chosenVoice = vs[0];
+    sel.value = chosenVoice.name + '|' + chosenVoice.lang;
+    sel.onchange = function(){
+      var all = synth.getVoices();
+      chosenVoice = all.filter(function(v){ return v.name + '|' + v.lang === sel.value; })[0] || chosenVoice;
+      sample();
+    };
+    document.getElementById('voicebar').style.display = 'flex';
+    var l = chosenVoice.lang || '';
+    document.getElementById('audioNote').textContent =
+      /^af/i.test(l) ? "🔊 'n Afrikaanse stem is gekies — die beste opsie! Tik «Luister» by enige afdeling."
+      : /^nl/i.test(l) ? "🔊 Geen Afrikaanse stem op hierdie toestel nie — 'n Nederlandse stem klink die naaste. Kies gerus 'n ander hieronder."
+      : "🔊 Geen Afrikaanse/Nederlandse stem nie. Vir beter klank: laai een af by Instellings → Toeganklikheid → Gesproke inhoud → Stemme (kies Afrikaans of Nederlands).";
+  }
+
+  var fab = document.createElement('button');
+  fab.id = 'stopFab'; fab.type = 'button'; fab.textContent = '⏹ Stop';
+  fab.onclick = function(){ if(synth) synth.cancel(); fab.classList.remove('show'); };
+  document.body.appendChild(fab);
+
+  function speak(text){
+    if(!synth || !text) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    if(chosenVoice) u.voice = chosenVoice;
+    u.lang = chosenVoice ? chosenVoice.lang : 'af-ZA';
+    u.rate = rate; u.pitch = 1;
+    u.onstart = function(){ fab.classList.add('show'); };
+    u.onend = u.onerror = function(){ fab.classList.remove('show'); };
+    synth.speak(u);
+  }
+  function sample(){ speak('Ek het my tuiswerk gedoen. Ek is lief vir Afrikaans.'); }
+
+  function readableText(el){
+    var c = el.cloneNode(true);
+    c.querySelectorAll('.listen, .cuebar, button, details.ans, .filters, .modes').forEach(function(n){ n.remove(); });
+    c.querySelectorAll('td, th, li, p, h3, .tense, .rule, .recap-item, .chip').forEach(function(n){
+      n.appendChild(document.createTextNode('. '));
+    });
+    return (c.textContent || '').replace(/\s+/g, ' ').replace(/\s+\./g, '.').trim();
+  }
+
+  if(synth){
+    buildVoices();
+    synth.onvoiceschanged = buildVoices;
+    var rs = document.getElementById('rateSel');
+    rate = parseFloat(rs.value) || 0.9;
+    rs.onchange = function(){ rate = parseFloat(this.value) || 0.9; };
+    document.getElementById('voiceTest').onclick = sample;
+    document.querySelectorAll('details.topic .body').forEach(function(body){
+      var sec = body.closest('details.topic');
+      if(sec && sec.id === 'cue') return;            // skip the practice hub
+      var btn = document.createElement('button');
+      btn.className = 'listen'; btn.type = 'button'; btn.textContent = '🔊 Luister';
+      btn.addEventListener('click', function(){ speak(readableText(body)); });
+      body.insertBefore(btn, body.firstChild);
+    });
+  } else {
+    document.body.classList.add('no-tts');
+    document.getElementById('audioNote').textContent = '🔇 Hierdie blaaier ondersteun nie oudio nie.';
+  }
+</script>
